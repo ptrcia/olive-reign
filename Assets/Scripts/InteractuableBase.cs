@@ -19,14 +19,12 @@ public abstract class InteractuableBase : MonoBehaviour, IInteractable
 
     protected virtual void ShowName()
     {
-        Debug.Log("Showing name: " + tipo);
-        // UIManager.Instance.ShowObjectName(nombre);
+        UIManager.Instance.ShowInterctiableText("Interact with: " + tipo.ToString());
     }
 
     protected virtual void HideName()
     {
-        Debug.Log("Hiding name: " + tipo);
-        // UIManager.Instance.HideObjectName();
+        UIManager.Instance.HideInterctiableText();
     }
 
     void OnMouseOver()
