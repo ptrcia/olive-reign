@@ -2,10 +2,21 @@ using UnityEngine;
 
 public class PlayerInteractor : MonoBehaviour
 {
-    void Start()
+    public static PlayerInteractor Instance { get; private set; }
+        public IInteractable currentInteractable;
+    public GameObject currentDoor;
+    private void Awake()
     {
+        if (Instance != null && Instance != this)
+        {
+            Destroy(gameObject); // Evita duplicados si hay más de uno
+            return;
+        }
 
+        Instance = this;
+        DontDestroyOnLoad(gameObject); // Opcional: si quieres que persista entre escenas
     }
+
     void Update()
     {
         if (Input.GetKeyDown(KeyCode.E))
@@ -20,6 +31,8 @@ public class PlayerInteractor : MonoBehaviour
                 if (interactable != null)
                 {
                     interactable.Interact();
+                    currentInteractable = interactable;
+                    currentDoor = hit.collider.gameObject;
                 }
             }
         }
